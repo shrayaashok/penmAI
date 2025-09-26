@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Borewell } from '@/lib/data';
+import type { Borewell } from '@/lib/data';
 import { getBorewells } from '@/lib/services/borewell';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';

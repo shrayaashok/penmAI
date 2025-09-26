@@ -6,7 +6,7 @@ export type Borewell = {
   radius: number;
 };
 
-export const borewells: Borewell[] = [
+export const mockBorewells: Borewell[] = [
   {
     id: 'bw-001',
     name: 'Farmstead Well',
