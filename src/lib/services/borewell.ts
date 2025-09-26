@@ -11,6 +11,7 @@ export async function getBorewells(): Promise<Borewell[]> {
   try {
     const snapshot = await getDocs(borewellsCollection);
     if (snapshot.empty) {
+      console.log('No borewells found, returning mock data.');
       return [];
     }
     return snapshot.docs.map(doc => {
