@@ -66,8 +66,8 @@ export default function DashboardLayout({
             </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
-                href="#"
-                isActive={pathname.startsWith('/borewells')}
+                href="/dashboard/borewells"
+                isActive={pathname.startsWith('/dashboard/borewells')}
                 tooltip="Borewells"
               >
                 <MapPin />
