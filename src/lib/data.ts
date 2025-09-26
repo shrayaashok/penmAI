@@ -2,7 +2,7 @@ export type Borewell = {
   id: string;
   name: string;
   location: string;
-  status: 'safe' | 'at-risk' | 'breached';
+  status: 'safe' | 'at-risk' | 'breached' | 'unknown';
   radius: number;
 };
 

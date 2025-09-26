@@ -1,9 +1,14 @@
-import { borewells, Borewell } from '@/lib/data';
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Borewell } from '@/lib/data';
+import { getBorewells } from '@/lib/services/borewell';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { MoreHorizontal, PlusCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '../ui/badge';
 import { cn } from '@/lib/utils';
+import { Skeleton } from '../ui/skeleton';
 
 function BorewellStatusBadge({ status }: { status: Borewell['status'] }) {
   return (
@@ -30,6 +35,19 @@ function BorewellStatusBadge({ status }: { status: Borewell['status'] }) {
 }
 
 export function BorewellList() {
+  const [borewells, setBorewells] = useState<Borewell[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchBorewells = async () => {
+      setLoading(true);
+      const data = await getBorewells();
+      setBorewells(data);
+      setLoading(false);
+    };
+    fetchBorewells();
+  }, []);
+
   return (
     <Card>
       <CardHeader>
@@ -46,26 +64,36 @@ export function BorewellList() {
       </CardHeader>
       <CardContent>
         <div className="space-y-4">
-          {borewells.map((borewell) => (
-            <div
-              key={borewell.id}
-              className="flex items-center justify-between p-3 rounded-lg border hover:bg-muted/50"
-            >
-              <div className="space-y-1">
-                <p className="font-medium">{borewell.name}</p>
-                <p className="text-sm text-muted-foreground">
-                  {borewell.location}
-                </p>
+          {loading ? (
+            <>
+              <Skeleton className="h-16 w-full" />
+              <Skeleton className="h-16 w-full" />
+              <Skeleton className="h-16 w-full" />
+            </>
+          ) : borewells.length > 0 ? (
+            borewells.map((borewell) => (
+              <div
+                key={borewell.id}
+                className="flex items-center justify-between p-3 rounded-lg border hover:bg-muted/50"
+              >
+                <div className="space-y-1">
+                  <p className="font-medium">{borewell.name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {borewell.location}
+                  </p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <BorewellStatusBadge status={borewell.status} />
+                  <Button variant="ghost" size="icon">
+                    <MoreHorizontal className="h-4 w-4" />
+                    <span className="sr-only">Options for {borewell.name}</span>
+                  </Button>
+                </div>
               </div>
-              <div className="flex items-center gap-4">
-                <BorewellStatusBadge status={borewell.status} />
-                <Button variant="ghost" size="icon">
-                  <MoreHorizontal className="h-4 w-4" />
-                  <span className="sr-only">Options for {borewell.name}</span>
-                </Button>
-              </div>
-            </div>
-          ))}
+            ))
+          ) : (
+            <p className="text-sm text-muted-foreground text-center p-4">No borewells found.</p>
+          )}
         </div>
       </CardContent>
     </Card>
